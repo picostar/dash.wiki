@@ -11,3 +11,4 @@ config rule
 
 tcpdump -vv -e -i br-lan ether host 74:75:48:b5:bf:ae
 
+tcpdump -e -i br-lan arp
