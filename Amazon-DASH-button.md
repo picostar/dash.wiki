@@ -55,7 +55,8 @@ let's block the mac address at the router so we can block it from communicating 
 
 I first do an ifconfig at the prompt to determine the interface name, in this case it's the interface that has the inet address you used to configure the router;
 
-root@wackamole:~# ifconfig 
+root@wackamole:~# ifconfig
+
 br-lan    Link encap:Ethernet  HWaddr E4:95:6E:40:0A:CA  
           inet addr:192.168.8.1  Bcast:192.168.8.255  Mask:255.255.255.0
           inet6 addr: fe80::e695:6eff:fe40:aca/64 Scope:Link
