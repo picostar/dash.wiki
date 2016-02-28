@@ -6,6 +6,8 @@ Follow the instructions in the above how to to set up the button to connect to y
 
 Now that the button is partially set up let's add another wifi router to your network as a button gateway.  You could use your main house router but there a few good reasons not to. We're going to play with firewall rules, add code to do interesting things and all around fun stuff, why do this to your working home router when you can buy one for $25 or so.  I like the http://www.gl-inet.com/gl-inet6416/ but there are others, this seems to be a newer version https://wiki.openwrt.org/toh/gl-inet/gl-ar150.  My instructions and code are based on the inet6416 with the stock openwrt OS, and the code is written in lua.  
 
+
+
 Ok, let's set up the openwrt router.  My set up is with an ethernet cable (cat5) from the house router to the openwrt router. The small openwrt router takes power from the micro USB port and once powered it should be served an dhcp IP to the outside world from your house router. Then follow the router instructions to connect your computer wifi to the new openwrt router: connect to the SSID of the new openwrt router, open web browser and browse the openwrt router IP, in my case 192.168.8.1. A good test you're good to go is to assure your computer has a path to the internet from your new openwrt router through the house router. Open your browser and go to some outside site; www.google.com... All good?  If not go back to setting up your openwrt router, there are several howto's on the internet if you run into trouble. 
 
 You will also be able to ssh into the openwrt router as root with the password that was asked of you when you set up the openwrt router. 
