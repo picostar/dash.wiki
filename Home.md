@@ -1,14 +1,16 @@
-Welcome to may dash button hack wiki!
+An Amazon dash button hack
 
-The Dash button from Amazon is an interesting IoT concept; sell the consumer an inexpensive ($5) branded button to order consumables directly from Amazon; detergent, diapers, plastic bags and the like. I think the ultimate end game is for the button to be builtin into appliances and the appliances order the consumables for the consumer when needed.  For me, it's an amazingly inexpensive wifi button in a nice key chain enclosure.  I purchase a couple "Glad" bag buttons, not because I want to order plastic bags, but I want to experiment with the button and I like the Glad logo.  I am glad to be using a button that connects to a wifi router as a trigger.  The first task is to capture the button before it sends the request to Amazon.  I am not the only one that's experimented with the idea; https://medium.com/@edwardbenson/how-i-hacked-amazon-s-5-wifi-button-to-track-baby-data-794214b0bdd8#.kbscrwkhz
+The Dash button from Amazon is an interesting IoT concept; sell the consumer an inexpensive ($5) branded button to order consumables directly from Amazon; detergent, diapers, plastic bags and the like. The ultimate end game is for the auto consumable ordering feature, sans button, to be builtin into appliances and the appliances order the consumables for the consumer when needed.  For me, it's an amazingly inexpensive wifi button in a nice key chain enclosure.  I purchase a couple "Glad" bag buttons, not because I want to order plastic bags, but I want to experiment with the button and I like the Glad logo.  I am glad to be using a button that connects to a wifi router as a trigger.  The first task is to capture the button before it sends the request to Amazon.  I am not the only one that's experimented with the idea, see here; https://medium.com/@edwardbenson/how-i-hacked-amazon-s-5-wifi-button-to-track-baby-data-794214b0bdd8#.kbscrwkhz
 
-Follow the instructions in the above how to to set up the button to connect to your local wifi router. The most important step is not to do the last step of entering in what you want to order.  The result will be when you press the button, your mobile phone (in my case) will have an alert that you have not set up the last step, that's good.  Ignore that and be assured you're not ordering a product.  The message on your phone is a good debug feature and I will explain how to block it later. 
+Follow the instructions in the above how to to set up the button to connect to your house wifi router. The most important step is not to do the last step of entering in what you want to order.  The result will be when you press the button, your mobile phone (in my case) will have an alert that you have not set up the last step, that's good.  Ignore that and be assured you're not ordering a product.  The message on your phone is a good debug feature and I will explain how to block it later. 
 
-Ok now that the button is partially set up let's add another wifi router to your network as a button gateway.  Now you could do this with your main router but there a few good reasons not to. We're going to play with firewall rules, add code to do interesting things and all around fun stuff, why do this to your working home router when you can buy one for $25 or so.  I like the http://www.gl-inet.com/gl-inet6416/ but there are others, this seems to be a newer version https://wiki.openwrt.org/toh/gl-inet/gl-ar150.  My instructions and code are based on the inet6416 with openwrt OS, and the code is written in lua.  
+Now that the button is partially set up let's add another wifi router to your network as a button gateway.  You could use your main house router but there a few good reasons not to. We're going to play with firewall rules, add code to do interesting things and all around fun stuff, why do this to your working home router when you can buy one for $25 or so.  I like the http://www.gl-inet.com/gl-inet6416/ but there are others, this seems to be a newer version https://wiki.openwrt.org/toh/gl-inet/gl-ar150.  My instructions and code are based on the inet6416 with the stock openwrt OS, and the code is written in lua.  
 
-Ok, let's set up the openwrt router.  My set up is with an ethernet cable (cat5) from the house router to the openwrt router.  It takes power from a USB port and once powered it will be served an dhcp IP to the outside world from your house router. Then follow the router instructions to connect your computer wifi to the new openwrt router.    Now that you're connected to the router you will be able to set up the router with a web interface and once set up, you will be able to ssh into the router as root with the password that was asked of you when you set up the button router. 
+Ok, let's set up the openwrt router.  My set up is with an ethernet cable (cat5) from the house router to the openwrt router. The small openwrt router takes power from the micro USB port and once powered it should be served an dhcp IP to the outside world from your house router. Then follow the router instructions to connect your computer wifi to the new openwrt router: connect to the SSID of the new openwrt router, open web browser and browse the openwrt router IP, in my case 192.168.8.1. A good test you're good to go is to assure your computer has a path to the internet from your new openwrt router through the house router. Open your browser and go to some outside site; www.google.com... All good?  If not go back to setting up your openwrt router, there are several howto's on the internet if you run into trouble. 
 
-Looks somethink like this; (i've named my router "wackamole")
+You will also be able to ssh into the openwrt router as root with the password that was asked of you when you set up the openwrt router. 
+
+Looks something like this; (i've named my router "wackamole" during setup)
 
 ssh root@192.168.8.1
 root@192.168.8.1's password: 
@@ -31,21 +33,17 @@ BusyBox v1.23.2 (2015-11-06 10:55:02 HKT) built-in shell (ash)
  -----------------------------------------------------
 root@wackamole:~# 
 
-Let's test you have access to the outside internet with ping;
+Let's test (again) you have access to the outside internet with ping;
 
 root@wackamole:~# ping www.google.com
 PING www.google.com (172.217.1.68): 56 data bytes
 64 bytes from 172.217.1.68: seq=0 ttl=58 time=9.363 ms
 64 bytes from 172.217.1.68: seq=1 ttl=58 time=9.756 ms
-^C
+^C (control C out)
 --- www.google.com ping statistics ---
 2 packets transmitted, 2 packets received, 0% packet loss
 round-trip min/avg/max = 9.363/9.559/9.756 ms
 root@wackamole:~#
-
-Ok, now.... 
-
-As another test you're good to go is to assure your computer has a path to the internet, by opening your browser and going to some outide site; www.google.com... All good?  If not go back to setting you your openwrt router.  
 
 Let's go back to the button.  It's currently associated with your house router, let's associate it with your new openwrt router.  We could go back to setting up the button with the Amazon mobile app as you did above but instead there is another interesting feature of the button we can use in this case.  There is a http server built into it and it's useful when you change your wifi router it connects to.  You only need to hold the button down until the led blinks blue, and then in a minute or so (be patient) it will be visible as a wifi access point you connect your computer's wifi to. The SSID is "Amazon ConfigureMe". Once connected you can look at the IP your served in your network settings, or it should be 192.168.0.1.  Enter that IP in your browser and you will be served a very simple web page to select the SSID of your home router and enter the password. Ok... Now that you have the button set up to communicate to your wifi router.  The button will no longer be an access point and your computer should reconnect to last router connected to, but check, reconnect your computer to the openwrt router.  
 
