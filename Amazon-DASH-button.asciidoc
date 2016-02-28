@@ -21,7 +21,7 @@ BusyBox v1.23.2 (2015-11-06 10:55:02 HKT) built-in shell (ash)
  |       |.-----.-----.-----.|  |  |  |.----.|  |_
  |   -   ||  _  |  -__|     ||  |  |  ||   _||   _|
  |_______||   __|_____|__|__||________||__|  |____|
-          |__| W I R E L E S S   F R E E D O M
+		  |__| W I R E L E S S   F R E E D O M
  -----------------------------------------------------
  CHAOS CALMER (Chaos Calmer, r47065)
  -----------------------------------------------------
@@ -55,14 +55,14 @@ I first do an ifconfig at the prompt to determine the interface name, in this ca
 
 root@wackamole:~# ifconfig 
 br-lan    Link encap:Ethernet  HWaddr E4:95:6E:40:0A:CA  
-          inet addr:192.168.8.1  Bcast:192.168.8.255  Mask:255.255.255.0
-          inet6 addr: fe80::e695:6eff:fe40:aca/64 Scope:Link
-          inet6 addr: fd66:67b7:4126::1/60 Scope:Global
-          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
-          RX packets:1063806 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:440403 errors:0 dropped:0 overruns:0 carrier:0
-          collisions:0 txqueuelen:0 
-          RX bytes:770391086 (734.7 MiB)  TX bytes:261889638 (249.7 MiB)
+		  inet addr:192.168.8.1  Bcast:192.168.8.255  Mask:255.255.255.0
+		  inet6 addr: fe80::e695:6eff:fe40:aca/64 Scope:Link
+		  inet6 addr: fd66:67b7:4126::1/60 Scope:Global
+		  UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+		  RX packets:1063806 errors:0 dropped:0 overruns:0 frame:0
+		  TX packets:440403 errors:0 dropped:0 overruns:0 carrier:0
+		  collisions:0 txqueuelen:0 
+		  RX bytes:770391086 (734.7 MiB)  TX bytes:261889638 (249.7 MiB)
 
 There will be several other interfaces listed, ignore those for now. 
 
@@ -109,10 +109,10 @@ vi /etc/config/firewall
 use the arrow keys to scroll to the bottom or upper case "G" will send to end of file.  press "i" to enter input mode and past the following, exactly;
 
 config rule 'block_DASH'                                   
-        option src 'lan'                                   
-        option dest 'wan'                                  
-        option src_mac 74:75:48:b5:bf:ae                   
-        option target 'REJECT' 
+		option src 'lan'                                   
+		option dest 'wan'                                  
+		option src_mac 74:75:48:b5:bf:ae                   
+		option target 'REJECT' 
 
 press "esc" then type colon ":" to enter command line, then "wq" for write file and quite.. You should be back at the CLI prompt... 
 
