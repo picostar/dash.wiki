@@ -17,23 +17,23 @@ Looks something like this; (i've named my router "wackamole" during setup)
 ssh root@192.168.8.1
 root@192.168.8.1's password: 
 
-`> BusyBox v1.23.2 (2015-11-06 10:55:02 HKT) built-in shell (ash)`
+BusyBox v1.23.2 (2015-11-06 10:55:02 HKT) built-in shell (ash)
 
-`>   _______                     ________        __`
-`>  |       |.-----.-----.-----.|  |  |  |.----.|  |_`
-`>  |   -   ||  _  |  -__|     ||  |  |  ||   _||   _|`
-`>  |_______||   __|_____|__|__||________||__|  |____|`
-`>           |__| W I R E L E S S   F R E E D O M`
-`>  -----------------------------------------------------`
-`>  CHAOS CALMER (Chaos Calmer, r47065)`
-`>  -----------------------------------------------------`
-`>   * 1 1/2 oz Gin            Shake with a glassful`
-`>   * 1/4 oz Triple Sec       of broken ice and pour`
-`>   * 3/4 oz Lime Juice       unstrained into a goblet.`
-`>   * 1 1/2 oz Orange Juice`
-`>   * 1 tsp. Grenadine Syrup`
-`>  -----------------------------------------------------`
-`> root@wackamole:~# `
+   _______                     ________        __
+  |       |.-----.-----.-----.|  |  |  |.----.|  |_
+  |   -   ||  _  |  -__|     ||  |  |  ||   _||   _|
+  |_______||   __|_____|__|__||________||__|  |____|
+           |__| W I R E L E S S   F R E E D O M
+  -----------------------------------------------------
+  CHAOS CALMER (Chaos Calmer, r47065)
+  -----------------------------------------------------
+   * 1 1/2 oz Gin            Shake with a glassful
+   * 1/4 oz Triple Sec       of broken ice and pour
+   * 3/4 oz Lime Juice       unstrained into a goblet.
+   * 1 1/2 oz Orange Juice
+   * 1 tsp. Grenadine Syrup
+  -----------------------------------------------------`
+ root@wackamole:~# 
 
 Let's test (again) you have access to the outside internet with ping;
 
