@@ -130,7 +130,12 @@ on the openwrt router, let's install a lua communications library, luasocket;
 
 opkg install luasocket
 
-Now the code... 
+
+
+
+
+
+scratch pad 
 
 
 
